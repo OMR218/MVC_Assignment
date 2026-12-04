@@ -1,5 +1,4 @@
-﻿@using MVC_Assignment.Entities
-@model IEnumerable<Plan>
+﻿@model IEnumerable<PlanViewModel>
 
 @{
     ViewData["Title"] = "Plans";
@@ -38,7 +37,7 @@
             {
                 <div class="card-r plan-card  @(plan.IsActive ? "" : "inactive")">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-                        <h2 class="plan-name">@plan.Name</h2>
+                        <h2 class="plan-name">@(plan.Name)</h2>
                         <span class="@(plan.IsActive ? "badge-r badge-ok" : "badge-r badge-mute")">@(plan.IsActive ? "Active" : "Inactive")</span>
                     </div>
                     <div class="plan-price">@plan.Price.ToString("N0")<small>EGP</small></div>

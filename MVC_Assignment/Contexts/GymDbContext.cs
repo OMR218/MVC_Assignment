@@ -10,10 +10,9 @@ namespace MVC_Assignment.Contexts
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
-            base.OnConfiguring(optionsBuilder);
-            optionsBuilder.UseSqlServer("Server = .; Database = GymDB; Trusted_Connection = true; TrustServerCertificate = true;");
         }
 
         public DbSet<Member> Members { get; set; }

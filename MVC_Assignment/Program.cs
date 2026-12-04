@@ -1,3 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using MVC_Assignment.Contexts;
+using MVC_Assignment.Repositories.Classes;
+using MVC_Assignment.Repositories.Interfaces;
+
 namespace MVC_Assignment
 {
     public class Program
@@ -8,6 +13,15 @@ namespace MVC_Assignment
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            //builder.Services.9
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+
 
             var app = builder.Build();
 
@@ -31,8 +45,6 @@ namespace MVC_Assignment
                 .WithStaticAssets();
 
             app.Run();
-
-            // Ali Mohamed Abdelsalam
         }
     }
 }
