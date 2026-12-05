@@ -45,9 +45,9 @@ namespace MVC_Assignment.Controllers
         public async Task<IActionResult> Edit(int id, CancellationToken ct = default)
         {
             var plan = await _planRepository.GetById(id, ct);
-            // Show Error Message
-            if(plan == null || !plan.IsActive)
+            if (plan == null || !plan.IsActive)
             {
+                TempData["ErrorMessage"] = "Plan not found or is inactive.";
                 return RedirectToAction("Index");
             }
 
@@ -55,6 +55,7 @@ namespace MVC_Assignment.Controllers
 
             if (flag)
             {
+                TempData["ErrorMessage"] = "Cannot edit this plan as there are active memberships associated with it.";
                 return RedirectToAction("Index");
             }
 
@@ -75,11 +76,10 @@ namespace MVC_Assignment.Controllers
         public async Task<IActionResult> Edit(int id, EditPlanViewModel plan, CancellationToken ct = default)
         {
             if (!ModelState.IsValid) return View(plan); // Server Side Validation
-
             var planFromDb = await _planRepository.GetById(id, ct);
-            // Show Error Message
             if (planFromDb == null || !planFromDb.IsActive)
             {
+                TempData["ErrorMessage"] = "Plan not found or is inactive.";
                 return RedirectToAction("Index");
             }
 
@@ -87,6 +87,7 @@ namespace MVC_Assignment.Controllers
 
             if (flag)
             {
+                TempData["ErrorMessage"] = "Cannot edit this plan as there are active memberships associated with it.";
                 return RedirectToAction("Index");
             }
 
@@ -99,7 +100,7 @@ namespace MVC_Assignment.Controllers
             var result = await _planRepository.UpdateAsync(ct);
             if (result > 0)
             {
-                // Successfully updated Message 
+                TempData["SuccessMessage"] = "Plan updated successfully!";
                 return RedirectToAction("Index");
             }
 
