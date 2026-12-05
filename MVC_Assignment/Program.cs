@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using MVC_Assignment.Contexts;
 using MVC_Assignment.Repositories.Classes;
 using MVC_Assignment.Repositories.Interfaces;
+using MVC_Assignment.Services.Classes;
+using MVC_Assignment.Services.Interfaces;
 
 namespace MVC_Assignment
 {
@@ -14,9 +16,16 @@ namespace MVC_Assignment
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
-            //builder.Services.9
-            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            //builder Services
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+
+            //builder Repositories
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+
+            //builder DbContext
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));

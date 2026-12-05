@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace MVC_Assignment.ViewModels
+namespace MVC_Assignment.ViewModels.Plan
 {
     public class EditPlanViewModel
     {
@@ -8,7 +8,7 @@ namespace MVC_Assignment.ViewModels
         public string PlanName { get; set; }
 
         [Required(ErrorMessage = "Description is required.")]
-        [StringLength(500, ErrorMessage = "Description cannot exceed 500 characters.")]
+        [StringLength(200, ErrorMessage = "Description cannot exceed 200 characters.")]
         public string Description { get; set; }
 
         [Required(ErrorMessage = "Duration is required.")]
